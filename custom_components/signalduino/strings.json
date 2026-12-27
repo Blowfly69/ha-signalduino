@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SIGNALduino verbinden",
+        "description": "Wähle aus, wie dein SIGNALduino / SIGNALESP angeschlossen ist.",
+        "data": {
+          "connection_type": "Verbindungsart"
+        }
+      },
+      "serial": {
+        "title": "Serielle Verbindung (USB)",
+        "description": "Erkannte Ports: {detected_ports}",
+        "data": {
+          "serial_port": "Serieller Port (z. B. /dev/ttyUSB0)",
+          "baudrate": "Baudrate"
+        }
+      },
+      "tcp": {
+        "title": "Netzwerkverbindung (TCP / ESP)",
+        "description": "Gib Hostname/IP und TCP-Port (Standard: 23) deines SIGNALESP / ser2net ein.",
+        "data": {
+          "host": "Host / IP-Adresse",
+          "port": "TCP-Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen oder keine gültige SIGNALduino-Firmware-Antwort auf 'V'."
+    },
+    "abort": {
+      "already_configured": "Dieser SIGNALduino ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SIGNALduino Optionen",
+        "data": {
+          "rfmode": "CC1101 RF-Modus (nur mit CC1101)",
+          "whitelist_ids": "Whitelist Protokoll-IDs (kommagetrennt, leer = alle)",
+          "blacklist_ids": "Blacklist Protokoll-IDs (kommagetrennt)",
+          "longids": "Lange Geräte-IDs (longids) verwenden",
+          "fire_raw_events": "Rohdaten als Home-Assistant-Event (signalduino_raw) feuern",
+          "init_commands": "Zusätzliche Init-Befehle (kommagetrennt)",
+          "manual_switches": "Manuelle Funkschalter (je Zeile: Name|sendMsg_an|sendMsg_aus)"
+        }
+      }
+    }
+  }
+}

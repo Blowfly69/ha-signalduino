@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect SIGNALduino",
+        "description": "Choose how your SIGNALduino / SIGNALESP is connected.",
+        "data": {
+          "connection_type": "Connection type"
+        }
+      },
+      "serial": {
+        "title": "Serial Connection (USB)",
+        "description": "Detected ports: {detected_ports}",
+        "data": {
+          "serial_port": "Serial port (e.g. /dev/ttyUSB0)",
+          "baudrate": "Baudrate"
+        }
+      },
+      "tcp": {
+        "title": "Network Connection (TCP / ESP)",
+        "description": "Enter hostname/IP and TCP port (default: 23) of your SIGNALESP / ser2net.",
+        "data": {
+          "host": "Host / IP address",
+          "port": "TCP port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connection failed or no valid SIGNALduino firmware response to 'V'."
+    },
+    "abort": {
+      "already_configured": "This SIGNALduino is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SIGNALduino Options",
+        "data": {
+          "rfmode": "CC1101 RF mode (CC1101 only)",
+          "whitelist_ids": "Whitelist protocol IDs (comma-separated, empty = all)",
+          "blacklist_ids": "Blacklist protocol IDs (comma-separated)",
+          "longids": "Use long device IDs (longids)",
+          "fire_raw_events": "Fire raw data as Home Assistant event (signalduino_raw)",
+          "init_commands": "Additional init commands (comma-separated)",
+          "manual_switches": "Manual RF switches (one per line: Name|sendMsg_on|sendMsg_off)"
+        }
+      }
+    }
+  }
+}

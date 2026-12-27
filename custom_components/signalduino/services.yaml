@@ -1,0 +1,145 @@
+send_msg:
+  name: Send protocol message (sendMsg)
+  description: >
+    Send a radio message using the FHEM SIGNALduino sendMsg syntax
+    (e.g. P3#is0F0F0FFFF0FF#R6) or a raw firmware TX string (SR;/SM;/SC;/SN;).
+  fields:
+    msg:
+      name: Message
+      description: FHEM sendMsg string (P<id>#<data>#R<repeats>) or SR;/SM;/SN; command.
+      required: true
+      example: "P3#is0F0F0FFFF0FF#R6"
+      selector:
+        text:
+    entry_id:
+      name: Hub entry ID
+      description: Optional config entry ID when multiple SIGNALduino hubs are configured.
+      required: false
+      selector:
+        text:
+
+send_raw:
+  name: Send raw firmware command
+  description: Send a raw command directly to the SIGNALduino firmware (e.g. SR;..., CG, XQ, XE).
+  fields:
+    command:
+      name: Command
+      required: true
+      example: "SR;R=6;P0=300;P1=-900;D=0101;"
+      selector:
+        text:
+    entry_id:
+      name: Hub entry ID
+      required: false
+      selector:
+        text:
+
+send_it:
+  name: Send Intertechno (IT) command
+  description: Send an Intertechno V1, V3 or HomeEasy switch/dimmer command.
+  fields:
+    code:
+      name: IT Code
+      description: FHEM IT code (e.g. '0FF00FFF0F 0F F0' for V1 or 26-bit+unit for V3).
+      required: true
+      example: "0FF00FFF0F 0F F0"
+      selector:
+        text:
+    protocol:
+      name: Protocol
+      required: false
+      default: "V1"
+      selector:
+        select:
+          options:
+            - "V1"
+            - "V3"
+            - "HE800"
+            - "HE_EU"
+    command:
+      name: Command
+      required: false
+      default: "on"
+      example: "on"
+      selector:
+        text:
+    entry_id:
+      name: Hub entry ID
+      required: false
+      selector:
+        text:
+
+send_sd_ut:
+  name: Send SD_UT remote/switch command
+  description: Send a command for any sendable SD_UT model (Unitec, SA-434, Novy, CAME, ...).
+  fields:
+    model:
+      name: Model
+      required: true
+      example: "Unitec_47031"
+      selector:
+        text:
+    device_code:
+      name: Device code
+      required: true
+      example: "A"
+      selector:
+        text:
+    button:
+      name: Button / Command
+      required: true
+      example: "on"
+      selector:
+        text:
+    entry_id:
+      name: Hub entry ID
+      required: false
+      selector:
+        text:
+
+set_cc1101:
+  name: Configure CC1101 transceiver
+  description: Change CC1101 rfmode, frequency (MHz) or TX power (patable) on CC1101 receivers.
+  fields:
+    rfmode:
+      name: RF Mode
+      required: false
+      example: "SlowRF"
+      selector:
+        text:
+    volatile:
+      name: Volatile (RAM only, do not write EEPROM)
+      required: false
+      default: false
+      selector:
+        boolean:
+    frequency:
+      name: Frequency (MHz)
+      required: false
+      example: 433.92
+      selector:
+        number:
+          min: 300
+          max: 928
+          step: 0.01
+    patable:
+      name: TX Power (PA Table)
+      required: false
+      example: "5_dBm"
+      selector:
+        select:
+          options:
+            - "-30_dBm"
+            - "-20_dBm"
+            - "-15_dBm"
+            - "-10_dBm"
+            - "-5_dBm"
+            - "0_dBm"
+            - "5_dBm"
+            - "7_dBm"
+            - "10_dBm"
+    entry_id:
+      name: Hub entry ID
+      required: false
+      selector:
+        text:
