@@ -1,3 +1,5 @@
+# ALPHA STATUS ! 
+
 # SIGNALduino for Home Assistant
 
 Home Assistant custom integration (HACS-compatible) for **unmodified** [SIGNALduino / SIGNALESP / SIGNALduino32](https://github.com/RFD-FHEM/SIGNALDuino) firmware from the FHEM project ([RFFHEM](https://github.com/RFD-FHEM/RFFHEM)).
